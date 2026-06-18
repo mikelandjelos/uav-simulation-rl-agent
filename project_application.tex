@@ -26,6 +26,27 @@
 \newcommand{\mvp}[1]{{\setulcolor{ForestGreen}\ul{#1}}}
 \newcommand{\str}[1]{{\setulcolor{BurntOrange}\ul{#1}}}
 
+% Ukloni automatski naslov ("References") iz thebibliography okruženja
+\makeatletter
+\renewenvironment{thebibliography}[1]
+     {\list{\@biblabel{\@arabic\c@enumiv}}%
+           {\settowidth\labelwidth{\@biblabel{#1}}%
+            \leftmargin\labelwidth
+            \advance\leftmargin\labelsep
+            \@openbib@code
+            \usecounter{enumiv}%
+            \let\p@enumiv\@empty
+            \renewcommand\theenumiv{\@arabic\c@enumiv}}%
+      \sloppy
+      \clubpenalty4000
+      \@clubpenalty \clubpenalty
+      \widowpenalty4000%
+      \sfcode`\.\@m}
+     {\def\@noitemerr
+       {\@latex@warning{Empty `thebibliography' environment}}%
+      \endlist}
+\makeatother
+
 \begin{document}
 
 \begin{center}
@@ -42,13 +63,9 @@
 
 \textbf{Naziv projekta:} \textit{Autonomna navigacija kvadrotor drona u 3D okruženju primenom deep reinforcement learning-a.}
 
-Cilj projekta je razvoj simulacionog sistema u kome kvadrotor dron uči da autonomno dođe do zadatih tačaka u prostoru, uz izbegavanje nasumično postavljenih prepreka. Agent kroz interakciju sa fizičkom simulacijom uči obrasce ponašanja pomoću metoda dubokog učenja i reinforcement learning-a. Ulaz modela biće stanje drona, relativni položaj narednog cilja i lokalna informacija o preprekama, dok izlaz predstavlja kontinuirane komande za upravljanje letom.
+Cilj projekta je razvoj simulacionog sistema u kome kvadrotor dron uči da autonomno dođe do zadatih tačaka u prostoru, uz izbegavanje nasumično postavljenih prepreka. Agent kroz interakciju sa fizičkom simulacijom uči obrasce ponašanja pomoću metoda dubokog učenja i reinforcement learning-a. Ulaz modela je stanje drona, relativni položaj narednog cilja i lokalna informacija o preprekama, dok izlaz predstavljaju kontinuirane komande za upravljanje letom.
 
-Projekat je zamišljen kao proof-of-concept autonomnog sistema. Biće napravljeno prilagođeno Gymnasium okruženje nad PyFlyt simulacionim okruženjem, koje se oslanja na PyBullet fizički simulator, u okviru koga će biti treniran RL agent. Agent će biti evaluiran na osnovu toga koliko uspešno generalizuje ponašanje pri novim rasporedima prepreka, različitim početnim pozicijama, i pri \str{postojanju određene doze senzorskog šuma i/ili dodatnim fizičkim pojavama unutar samog okruženja (npr. vetar)}\footnote{Kroz ceo dokument su \textcolor{ForestGreen}{zelenom bojom} podvučeni elementi koji čine minimalni skup rezultata -- ono što autor smatra da mora biti realizovano da bi se projekat smatrao uspešnim. \textcolor{BurntOrange}{Narandžastom bojom} podvučen je \emph{prošireni skup ciljeva}, koji se realizuju samo ako vreme i resursi dozvole.}.
-
-\subsection*{1.1 Dodatak -- Razlozi odabira teme}
-
-Tema je izabrana iz tri ključna razloga. Prvo, autonomna navigacija letelica je aktuelan i praktično relevantan problem u robotici, u kome je deep reinforcement learning jedan od vodećih pristupa za upravljanje pod nesigurnošću i pri delimičnoj opservabilnosti okruženja. Drugo, projekat ostavlja jasan prostor za buduće ekspanzije i kombinacije sa principski drugačijim, klasičnim pristupima -- pre svega integraciji sa SLAM/VIO sistemima za procenu pozicije i mapiranje okruženja, kao i ka prelasku sa apstraktne senzorske informacije na obradu vizuelnog ulaza. Treće, korišćena metodologija je generalizabilna -- isti okvir (prilagođeno 3D simulaciono okruženje, odabir/razvoj RL-baziranog pristupa, oblikovanje nagrade i metod evaluacije) može se uz izmene preneti na druge, zanimljive probleme autonomne navigacije, kao što su simulacije planetarnih rovera (npr. Mars Rover) ili mobilnih robota u nepoznatom okruženju.
+Projekat je zamišljen kao proof-of-concept autonomnog sistema. Biće napravljeno prilagođeno Gymnasium~\cite{gymnasium} okruženje nad PyFlyt~\cite{pyflyt} simulacionim okruženjem, koje se oslanja na PyBullet~\cite{pybullet} fizički simulator, u okviru koga će biti treniran RL agent. Agent će biti evaluiran na osnovu toga koliko uspešno generalizuje ponašanje pri novim rasporedima prepreka, različitim početnim pozicijama, i pri \str{postojanju određene doze senzorskog šuma i/ili dodatnim fizičkim pojavama unutar samog okruženja (npr. vetar)}\footnote{Kroz ceo dokument su \textcolor{ForestGreen}{zelenom bojom} podvučeni elementi koji čine minimalni skup rezultata -- ono što autor smatra da mora biti realizovano da bi se projekat smatrao uspešnim. \textcolor{BurntOrange}{Narandžastom bojom} podvučen je \emph{prošireni skup ciljeva}, koji se realizuju samo ako vreme i resursi dozvole.}.
 
 \section*{2. Projektni tim}
 
@@ -62,15 +79,17 @@ Mihajlo Madić & 2119 \\
 
 Projekat će biti rađen samostalno.
 
+\newpage
+
 \section*{3. Kategorija projekta}
 
 Projekat pripada \textbf{tehnološkoj kategoriji}, sa \textit{aplikativnim} elementima.
 
-Tehnološki deo projekta je u proučavanju i praktičnoj primeni deep reinforcement learning-a za kontinuirano upravljanje autonomnim letelicama -- specijalizacija generalno opisanih metoda za specifičnu upotrebu. Za razliku od primera sa časova, gde se reinforcement learning obrađuje u okviru CartPole okruženja, ovde se radi sa fizičkom simulacijom kvadrotora, kontinuiranim akcijama, prostornim ciljevima, preprekama i robusnošću na promene okruženja. Aplikativni deo je u tome što je rezultat funkcionalan sistem za autonomnu navigaciju drona u simulaciji, sa jasnim metrikama uspešnosti koje odgovaraju realnom problemu (navigacije uz postojanje prepreka).
+Tehnološki deo projekta je u proučavanju i praktičnoj primeni deep reinforcement learning-a za kontinuirano upravljanje autonomnim letelicama -- specijalizacija generalno opisanih metoda za specifičnu upotrebu. Za razliku od primera sa časova, gde se reinforcement learning obrađuje u okviru CartPole okruženja~\cite{course-examples}, ovde se radi sa fizičkom simulacijom kvadrotora, kontinuiranim akcijama, prostornim ciljevima, preprekama i robusnošću na promene okruženja. Aplikativni deo je u tome što je rezultat funkcionalan sistem za autonomnu navigaciju drona u simulaciji, sa jasnim metrikama uspešnosti koje odgovaraju realnom problemu (navigacije u 3D prostoru).
 
 \section*{4. Detaljniji opis projekta i očekivani rezultati}
 
-Osnovni scenario je sledeći -- dron se pokreće iz nasumične početne pozicije u ograničenom 3D prostoru. U svakoj epizodi generišu se ciljne tačke i prepreke, a agent treba da stigne do cilja bez sudara i bez izlaska iz dozvoljene zone leta. Okruženje će biti bazirano na \texttt{PyFlyt/QuadX-Waypoints} zadatku, koji već definiše kvadrotor i navigaciju kroz tačke, ali će biti prošireno preprekom, penalima za rizičan let i dodatnom opservacijom koja opisuje najbliže prepreke.
+Osnovni scenario je sledeći -- dron se pokreće iz nasumične početne pozicije u ograničenom 3D prostoru. U svakoj epizodi generišu se ciljne tačke i prepreke, a agent treba da stigne do cilja bez sudara i bez izlaska iz dozvoljene zone leta. Okruženje će biti bazirano na \texttt{PyFlyt/QuadX-Waypoints} zadatku~\cite{pyflyt-docs}, koji već definiše kvadrotor i navigaciju kroz tačke, ali će biti prošireno preprekom, penalima za rizičan let i dodatnom opservacijom koja opisuje najbliže prepreke. Pri dizajnu i evaluaciji kao referenca služe i srodna okruženja i rešenja za RL nad bespilotnim letelicama~\cite{gym-pybullet-drones, safe-control-gym, airsim, airlearning}.
 
 Planirana opservacija agenta obuhvata:
 \begin{itemize}
@@ -80,7 +99,7 @@ Planirana opservacija agenta obuhvata:
   \item \str{šum u merenju pozicije i udaljenosti}, radi testiranja robusnosti modela.
 \end{itemize}
 
-Akcije su kontinuirane komande kvadrotora -- ugaone brzine i potisak, odnosno isti tip upravljačkih signala niskog nivoa koje koristi PyFlyt okruženje. Kao glavni RL algoritam biće korišćen \mvp{\textbf{PPO} (Proximal Policy Optimization)}, zato što je stabilan, široko korišćen za kontinuirano upravljanje i podržan u Stable-Baselines3. Kao dodatni eksperiment, ako vreme i resursi dozvole, biće testiran \str{\textbf{SAC} (Soft Actor-Critic)}.
+Akcije su kontinuirane komande kvadrotora -- ugaone brzine i potisak, odnosno isti tip upravljačkih signala niskog nivoa koje koristi PyFlyt okruženje. Kao glavni RL algoritam biće korišćen \mvp{\textbf{PPO} (Proximal Policy Optimization)}~\cite{ppo}, zato što je stabilan, široko korišćen za kontinuirano upravljanje i podržan u Stable-Baselines3~\cite{stable-baselines3}. Kao dodatni eksperiment, ako vreme i resursi dozvole, biće testiran \str{\textbf{SAC} (Soft Actor-Critic)}~\cite{sac}.
 
 Reward funkcija biće oblikovana tako da podstiče stavke ispod, ili njihov podskup, zavisno od kvaliteta dobijenog modela pri različitim varijacijama tokom eksperimenata:
 \begin{itemize}
@@ -93,15 +112,20 @@ Reward funkcija biće oblikovana tako da podstiče stavke ispod, ili njihov pods
 
 Očekivani rezultati projekta su:
 \begin{itemize}
-  \item \mvp{implementirano prilagođeno Gymnasium okruženje za kvadrotor} sa nasumičnim ciljevima i preprekama;
+  \item \mvp{implementirano prilagođeno Gymnasium okruženje za kvadrotor sa nasumičnim}(\str{/rule-based}) \mvp{ciljevima i preprekama};
   \item \mvp{treniran PPO agent};
-  \item poređenje sa više baseline pristupa: nasumična politika (donja granica); PID/PD navigacija ka cilju bez svesti o preprekama (slaba referenca koja izoluje koliko izbegavanje prepreka doprinosi rezultatu); i \mvp{klasičan reaktivni kontroler zasnovan na veštačkim potencijalnim poljima (APF)} -- privlačna sila ka cilju i odbojna sila od prepreka -- koji koristi istu lokalnu informaciju o preprekama kao i RL agent i predstavlja glavnu "ne-učeću" referencu za izbegavanje prepreka; \phantom{\str{opciono i globalni planer putanje (A*/RRT) sa privilegovanim pristupom celoj mapi prepreka, kao gornja granica};} % A* i RRT bi doduse bili ceo nov projekat
+  \item poređenje sa više baseline pristupa:
+    \begin{itemize}
+      \item nasumična politika (donja granica); 
+      \item PID/PD navigacija ka cilju bez svesti o preprekama (slaba referenca koja izoluje koliko izbegavanje prepreka doprinosi rezultatu);
+      \item \mvp{reaktivni kontroler zasnovan na veštačkim potencijalnim poljima (APF)}~\cite{apf-khatib} -- privlačna sila ka cilju i odbojna sila od prepreka -- koji koristi istu lokalnu informaciju o preprekama kao i RL agent i predstavlja glavnu "ne-učeću" referencu za izbegavanje prepreka; % A* i RRT bi doduse bili ceo nov projekat
+     \end{itemize}
   \item \mvp{grafici učenja}: prosečna nagrada, uspešnost epizoda, broj sudara i prosečna dužina putanje;
   \item \mvp{evaluacija na test scenarijima} koji nisu korišćeni tokom treniranja;
   \item \textbf{\mvp{tehnički izveštaj} sa detaljnom analizom arhitekture sistema i rezultata, kao i \mvp{demonstracija rada agenta u okviru simulacije}}.
 \end{itemize}
 
-Opseg projekta je ograničen na simulaciju, jer je cilj projekta da se pokaže razumevanje tehnologije dubokog učenja. Ipak, elementi kao što su šum senzora, različiti rasporedi prepreka i evaluacija nad nepoznatim scenarijima mogu da približe projekat realnim problemima autonomne robotike. Kasnije se mogu vršiti korekcije i dodaci teme u smeru primene na realni sistem, uz dodatke koji smanjuju apstrakciju i približavaju delove sistema nečemu što bi moglo da figuriše u okviru realnog okruženja (npr. potencijalno dodavanje frontline vision agenta, koji ekstrahuje fičere iz okruženja koji služe kao input RL sistemu) -- tema je jako ekstenzibilna u ovom i drugim smerovima.
+Opseg projekta je ograničen na simulaciju, jer je cilj projekta da se pokaže razumevanje tehnologije dubokog učenja. Ipak, elementi kao što su šum senzora, različiti rasporedi prepreka i evaluacija nad nepoznatim scenarijima mogu da približe projekat realnim problemima autonomne robotike. Kasnije se mogu vršiti korekcije i dodaci teme u smeru primene na realni sistem, uz smanjivanje apstrakcije i približavanju delova sistema nečemu što bi moglo da figuriše u okviru realnog okruženja (npr. potencijalno dodavanje frontline vision agenta, koji ekstrahuje fičere iz okruženja i predaje ih kao input RL agentu) -- tema je jako ekstenzibilna u ovom i drugim smerovima.
 
 \section*{5. Tehnologije koje će biti korišćene}
 
@@ -137,72 +161,48 @@ Kvantitativna evaluacija obuhvatiće sledeće metrike:
   \item \textbf{minimalna udaljenost od prepreka} kao mera bezbednosti ponašanja.
 \end{itemize}
 
-Rezultati će biti prikazani kroz tabele i grafike, uz poređenje PPO agenta sa baseline metodama. Uspešnim rezultatom smatraće se agent koji na test scenarijima ostvaruje znatno veću stopu uspeha i manju stopu sudara od nasumične politike i ne-učećih kontrolera (PID navigacije i APF reaktivnog kontrolera), uz stabilne krive učenja i razumljivo ponašanje u vizuelnoj demonstraciji.
+Rezultati će biti prikazani kroz tabele i grafike, uz poređenje PPO agenta sa baseline metodama. Uspešnim rezultatom smatraće se agent koji na test scenarijima ostvaruje veću stopu uspeha i manju stopu sudara od nasumične politike i ne-učećih kontrolera (PID navigacije i APF reaktivnog kontrolera), uz stabilne krive učenja i razumljivo ponašanje u vizuelnoj demonstraciji.
 
 \section*{7. Literatura, linkovi i postojeća rešenja}
 
-\begin{thebibliography}{99}
+\bibliographystyle{unsrt}
+\nocite{drl-survey, rl-control}
+\bibliography{references}
 
-\bibitem{pyflyt}
-J. J. Tai, J. Wong, M. Innocente, N. Horri, J. Brusey, S. K. Phang,
-\textit{PyFlyt: UAV Simulation Environments for Reinforcement Learning Research}, arXiv:2304.01305, 2023.
-\url{https://arxiv.org/abs/2304.01305}
+\subsection*{Dodatak A -- Razlozi odabira teme}
 
-\bibitem{pyflyt-docs}
-PyFlyt dokumentacija, posebno \texttt{PyFlyt/QuadX-Waypoints-v3} okruženje.
-\url{https://taijunjet.com/PyFlyt/documentation/gym_envs/quadx_waypoints_env.html}
+Tema je izabrana iz tri ključna razloga. Prvo, autonomna navigacija letelica je aktuelan i praktično relevantan problem u robotici, u kome je deep reinforcement learning~\cite{ppo, sac} jedan od popularnih pristupa za upravljanje pri postojanju određene stope neizvesnosti~\cite{uav-noise} (eng. \textit{uncertainty}) i pri delimičnoj opservabilnosti okruženja~\cite{airlearning}. Drugo, projekat ostavlja jasan prostor za buduće ekspanzije i kombinacije sa principski drugačijim, "klasičnijim" pristupima -- pre svega integraciji/upoređivanjem sa SLAM/VIO sistemima za procenu pozicije i mapiranje okruženja, kao i ka prelasku sa apstraktne senzorske informacije na obradu vizuelnog ulaza. Treće, korišćena metodologija je generalizabilna -- isti okvir (prilagođeno 3D simulaciono okruženje, odabir/razvoj RL-baziranog pristupa, oblikovanje nagrade i metod evaluacije) može se uz izmene preneti na druge, zanimljive probleme autonomne navigacije, kao što su simulacije planetarnih rovera (npr. Mars Rover) ili mobilnih robota u nepoznatom okruženju.
 
-\bibitem{gym-pybullet-drones}
-J. Panerati et al.,
-\textit{Learning to Fly: a Gym Environment with PyBullet Physics for Reinforcement Learning of Multi-agent Quadcopter Control}, IROS 2021.
-\url{https://github.com/utiasDSL/gym-pybullet-drones}
+\section*{Dodatak B -- Tabela akronima}
 
-\bibitem{safe-control-gym}
-Z. Yuan et al.,
-\textit{Safe-Control-Gym: A Unified Benchmark Suite for Safe Learning-Based Control and Reinforcement Learning in Robotics}, IEEE Robotics and Automation Letters, 2022.
-\url{https://github.com/utiasDSL/safe-control-gym}
-
-\bibitem{ppo}
-J. Schulman, F. Wolski, P. Dhariwal, A. Radford, O. Klimov,
-\textit{Proximal Policy Optimization Algorithms}, arXiv:1707.06347, 2017.
-\url{https://arxiv.org/abs/1707.06347}
-
-\bibitem{sac}
-T. Haarnoja et al.,
-\textit{Soft Actor-Critic Algorithms and Applications}, arXiv:1812.05905, 2018.
-\url{https://arxiv.org/abs/1812.05905}
-
-\bibitem{stable-baselines3}
-Stable-Baselines3 dokumentacija za PPO i SAC algoritme.
-\url{https://stable-baselines3.readthedocs.io/en/master/modules/ppo.html}
-
-\bibitem{gymnasium}
-Gymnasium dokumentacija.
-\url{https://gymnasium.farama.org/}
-
-\bibitem{pybullet}
-PyBullet/Bullet Physics - simulacija za robotiku i reinforcement learning.
-\url{https://pybullet.org/wordpress/}
-
-\bibitem{airsim}
-S. Shah, D. Dey, C. Lovett, A. Kapoor,
-\textit{AirSim: High-Fidelity Visual and Physical Simulation for Autonomous Vehicles}, Field and Service Robotics, 2018.
-\url{https://github.com/microsoft/AirSim}
-
-\bibitem{airlearning}
-S. Krishnan, B. Boroujerdian, W. Fu, A. Faust, V. J. Reddi,
-\textit{Air Learning: A Deep Reinforcement Learning Gym for Autonomous Aerial Robot Visual Navigation}, arXiv:1906.00421, 2019.
-\url{https://arxiv.org/abs/1906.00421}
-
-\bibitem{uav-noise}
-B. Joshi, D. Kapur, H. Kandath,
-\textit{Sim-to-Real Deep Reinforcement Learning based Obstacle Avoidance for UAVs under Measurement Uncertainty}, arXiv:2303.07243, 2023.
-\url{https://arxiv.org/abs/2303.07243}
-
-\bibitem{course-examples}
-Praktični primeri iz predmeta Duboko učenje.
-\url{https://github.com/a-milosavljevic/elfak-mas-duboko-ucenje}
-
-\end{thebibliography}
+\begin{center}
+\begin{tabular}{|l|p{10.5cm}|}
+\hline
+\textbf{Akronim} & \textbf{Značenje} \\
+\hline
+RL & Reinforcement Learning \\
+\hline
+DRL & Deep Reinforcement Learning  \\
+\hline
+PPO & Proximal Policy Optimization \\
+\hline
+SAC & Soft Actor-Critic \\
+\hline
+PID & Proportional--Integral--Derivative (kontroler) \\
+\hline
+PD & Proportional--Derivative (kontroler) \\
+\hline
+APF & Artificial Potential Fields (metoda veštačkih potencijalnih polja) \\
+\hline
+UAV & Unmanned Aerial Vehicle (bespilotna letelica) \\
+\hline
+LiDAR & Light Detection and Ranging \\
+\hline
+SLAM & Simultaneous Localization and Mapping \\
+\hline
+VIO & Visual--Inertial Odometry \\
+\hline
+\end{tabular}
+\end{center}
 
 \end{document}
