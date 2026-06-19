@@ -85,7 +85,7 @@ Projekat će biti rađen samostalno.
 
 Projekat pripada \textbf{tehnološkoj kategoriji}, sa \textit{aplikativnim} elementima.
 
-Tehnološki deo projekta je u proučavanju i praktičnoj primeni deep reinforcement learning-a za kontinuirano upravljanje autonomnim letelicama -- specijalizacija generalno opisanih metoda za specifičnu upotrebu. Za razliku od primera sa časova, gde se reinforcement learning obrađuje u okviru CartPole okruženja~\cite{course-examples}, ovde se radi sa fizičkom simulacijom kvadrotora, kontinuiranim akcijama, prostornim ciljevima, preprekama i robusnošću na promene okruženja. Aplikativni deo je u tome što je rezultat funkcionalan sistem za autonomnu navigaciju drona u simulaciji, sa jasnim metrikama uspešnosti koje odgovaraju realnom problemu (navigacije u 3D prostoru).
+Tehnološki deo projekta je u proučavanju i praktičnoj primeni deep reinforcement learning-a za kontinuirano upravljanje autonomnim letelicama -- specijalizacija obrađenih RL metoda za specifičnu upotrebu. Za razliku od primera sa časova, gde se reinforcement learning obrađuje u okviru CartPole okruženja~\cite{course-examples}, ovde se radi sa fizičkom simulacijom kvadrotora, kontinuiranim akcijama, prostornim ciljevima, preprekama i robusnošću na promene okruženja. Aplikativni deo je u tome što je rezultat funkcionalan sistem za autonomnu navigaciju drona u simulaciji, sa jasnim metrikama uspešnosti koje odgovaraju realnom problemu (navigacije u 3D prostoru).
 
 \section*{4. Detaljniji opis projekta i očekivani rezultati}
 
@@ -110,6 +110,8 @@ Reward funkcija biće oblikovana tako da podstiče stavke ispod, ili njihov pods
   \item kraću putanju i manje vreme do cilja.
 \end{itemize}
 
+\newpage
+
 Očekivani rezultati projekta su:
 \begin{itemize}
   \item \mvp{implementirano prilagođeno Gymnasium okruženje za kvadrotor sa nasumičnim}(\str{/rule-based}) \mvp{ciljevima i preprekama};
@@ -125,7 +127,7 @@ Očekivani rezultati projekta su:
   \item \textbf{\mvp{tehnički izveštaj} sa detaljnom analizom arhitekture sistema i rezultata, kao i \mvp{demonstracija rada agenta u okviru simulacije}}.
 \end{itemize}
 
-Opseg projekta je ograničen na simulaciju, jer je cilj projekta da se pokaže razumevanje tehnologije dubokog učenja. Ipak, elementi kao što su šum senzora, različiti rasporedi prepreka i evaluacija nad nepoznatim scenarijima mogu da približe projekat realnim problemima autonomne robotike. Kasnije se mogu vršiti korekcije i dodaci teme u smeru primene na realni sistem, uz smanjivanje apstrakcije i približavanju delova sistema nečemu što bi moglo da figuriše u okviru realnog okruženja (npr. potencijalno dodavanje frontline vision agenta, koji ekstrahuje fičere iz okruženja i predaje ih kao input RL agentu) -- tema je jako ekstenzibilna u ovom i drugim smerovima.
+Opseg projekta je ograničen na simulaciju, jer je cilj projekta da se pokaže razumevanje tehnologije dubokog učenja. Ipak, elementi kao što su šum senzora, različiti rasporedi prepreka i evaluacija nad nepoznatim scenarijima mogu da približe projekat realnim problemima autonomne robotike. Kasnije se mogu vršiti korekcije i dodaci teme u smeru primene na realni sistem, uz smanjivanje apstrakcije i približavanju delova sistema nečemu što bi moglo da figuriše u okviru realnog okruženja (npr. potencijalno dodavanje frontline vision agenta, koji ekstrahuje deskriptore iz okruženja i predaje ih kao input RL agentu) -- tema je jako ekstenzibilna u ovom i drugim smerovima.
 
 \section*{5. Tehnologije koje će biti korišćene}
 
@@ -144,11 +146,13 @@ Opseg projekta je ograničen na simulaciju, jer je cilj projekta da se pokaže r
 
 Pošto je reč o reinforcement learning projektu, testiranje se neće zasnivati na fiksnom statičkom datasetu, već na skupu simulacionih scenarija. Tokom treniranja će se generisati epizode sa nasumičnim početnim pozicijama, ciljevima i preprekama, dok će validacija koristiti odvojene random seed-ove i/ili unapred sačuvane test konfiguracije koje agent nije video tokom treniranja.
 
+\newpage
+
 Biće definisane tri grupe testova:
 \begin{enumerate}
-  \item \mvp{\textbf{Osnovni test navigacije}}: mali broj prepreka, normalna merenja, cilj u okviru prostora leta.
-  \item \mvp{\textbf{Test generalizacije}}: drugačiji raspored prepreka i ciljeva u odnosu na trening (promena pravila generisanja), uz veću udaljenost između starta i cilja, i/ili drugačije granice/topologiju okruženja.
-  \item \str{\textbf{Test robusnosti}}: dodavanje šuma u opservacije i blagi vetar ili poremećaj u dinamici.
+  \item \mvp{\textbf{Osnovni test navigacije}} -- mali broj prepreka, normalna merenja, cilj u okviru prostora leta.
+  \item \mvp{\textbf{Test generalizacije}} -- drugačiji raspored prepreka i ciljeva u odnosu na trening (promena pravila generisanja), uz veću udaljenost između starta i cilja, i/ili drugačije granice/topologiju okruženja.
+  \item \str{\textbf{Test robusnosti}} -- dodavanje šuma u opservacije i blagi vetar ili poremećaj u dinamici.
 \end{enumerate}
 
 Kvantitativna evaluacija obuhvatiće sledeće metrike:
@@ -171,9 +175,9 @@ Rezultati će biti prikazani kroz tabele i grafike, uz poređenje PPO agenta sa 
 
 \subsection*{Dodatak A -- Razlozi odabira teme}
 
-Tema je izabrana iz tri ključna razloga. Prvo, autonomna navigacija letelica je aktuelan i praktično relevantan problem u robotici, u kome je deep reinforcement learning~\cite{ppo, sac} jedan od popularnih pristupa za upravljanje pri postojanju određene stope neizvesnosti~\cite{uav-noise} (eng. \textit{uncertainty}) i pri delimičnoj opservabilnosti okruženja~\cite{airlearning}. Drugo, projekat ostavlja jasan prostor za buduće ekspanzije i kombinacije sa principski drugačijim, "klasičnijim" pristupima -- pre svega integraciji/upoređivanjem sa SLAM/VIO sistemima za procenu pozicije i mapiranje okruženja, kao i ka prelasku sa apstraktne senzorske informacije na obradu vizuelnog ulaza. Treće, korišćena metodologija je generalizabilna -- isti okvir (prilagođeno 3D simulaciono okruženje, odabir/razvoj RL-baziranog pristupa, oblikovanje nagrade i metod evaluacije) može se uz izmene preneti na druge, zanimljive probleme autonomne navigacije, kao što su simulacije planetarnih rovera (npr. Mars Rover) ili mobilnih robota u nepoznatom okruženju.
+Tema je izabrana iz tri ključna razloga. Prvo, autonomna navigacija letelica je aktuelan i praktično relevantan problem u robotici, u kome je deep reinforcement learning~\cite{ppo, sac} jedan od popularnih pristupa za upravljanje pri postojanju određene stope neizvesnosti~\cite{uav-noise} (eng. \textit{uncertainty}) i pri delimičnoj opservabilnosti okruženja~\cite{airlearning}. Drugo, projekat ostavlja jasan prostor za buduće ekspanzije i kombinacije sa principski drugačijim, "klasičnijim" pristupima -- pre svega integraciji/upoređivanjem sa SLAM/VIO sistemima za procenu pozicije i mapiranje okruženja, kao i ka prelasku sa apstraktne senzorske informacije na obradu druge vrste ulaza (npr. prethodno pomenuti deskriptori ekstrahovani vision modelom i sl.). Treće, korišćena metodologija može lako da se generalizuje -- isti okvir (prilagođeno 3D simulaciono okruženje, odabir/razvoj RL-baziranog pristupa, oblikovanje nagrade i metod evaluacije) može se uz izmene preneti na druge, zanimljive probleme autonomne navigacije, kao što su simulacije planetarnih rovera (npr. Mars Rover) ili mobilnih robota u nepoznatom okruženju.
 
-\section*{Dodatak B -- Tabela akronima}
+\subsection*{Dodatak B -- Tabela akronima}
 
 \begin{center}
 \begin{tabular}{|l|p{10.5cm}|}
