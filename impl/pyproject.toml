@@ -1,0 +1,24 @@
+[project]
+name = "uav-rl"
+version = "0.1.0"
+description = "Deep reinforcement learning experiments for autonomous UAV navigation."
+authors = [{ name = "Mihajlo Madić" }]
+readme = "README.md"
+requires-python = ">=3.11,<4.0"
+dependencies = [
+  "gymnasium",
+  "numpy",
+  "pybullet",
+  "pyflyt",
+]
+
+[tool.poetry]
+packages = [{ include = "uav_rl", from = "src" }]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "*"
+ruff = "*"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
