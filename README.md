@@ -4,7 +4,7 @@ This repository contains the full lifecycle of a Deep Learning course project - 
 
 **Autonomous navigation of a quadrotor drone in a 3D environment using deep reinforcement learning.**
 
-The project targets a simulation-based autonomous drone navigation system using PyFlyt, PyBullet, Gymnasium, Stable-Baselines3, PPO, and optional SAC.
+The project targets a simulation-based autonomous drone navigation system using PyFlyt, PyBullet, Gymnasium, Stable-Baselines3 (PPO, and optional SAC models).
 
 ## Structure
 
